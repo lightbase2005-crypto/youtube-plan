@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유튜브 콘텐츠 기획안</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #F5F3EE; --surface: #FAFAF8; --border: #E2DDD6;
+    --border-strong: #C8C2BA; --text: #1A1714; --text-muted: #7A746E;
+    --text-faint: #B0AAA4; --accent: #D4522A;
+    --font-body: 'Noto Sans KR', sans-serif; --font-mono: 'DM Mono', monospace;
+  }
+  html { font-size: 15px; }
+  body { font-family: var(--font-body); background: var(--bg); color: var(--text); min-height: 100vh; padding: 2rem 1rem 4rem; }
+  .shell { max-width: 720px; margin: 0 auto; }
+
+  header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; padding-bottom: 1.25rem; border-bottom: 1.5px solid var(--text); }
+  .logo-area h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+  .logo-area .copy { font-size: 0.7rem; color: var(--text-faint); margin-top: 5px; }
+
+  .dl-btn { display: flex; align-items: center; gap: 8px; background: var(--text); color: #fff; border: none; border-radius: 6px; padding: 9px 18px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: opacity 0.15s; white-space: nowrap; }
+  .dl-btn:hover { opacity: 0.82; }
+  .dl-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.5rem 1.25rem; margin-bottom: 1rem; }
+  .sec-label { font-family: var(--font-mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; color: #A09890; text-transform: uppercase; margin-bottom: 1.1rem; display: flex; align-items: center; gap: 8px; }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .field { margin-bottom: 0.9rem; }
+  .field:last-child { margin-bottom: 0; }
+  .field > label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px; }
+
+  input[type="text"], input[type="date"], textarea, select {
+    width: 100%; font-family: var(--font-body); font-size: 0.88rem; color: var(--text);
+    background: transparent; border: none; border-bottom: 1px solid var(--border);
+    padding: 6px 0 7px; outline: none; transition: border-color 0.15s; -webkit-appearance: none; resize: vertical;
+  }
+  input[type="text"]:focus, input[type="date"]:focus, textarea:focus, select:focus { border-bottom-color: var(--text); }
+  input::placeholder, textarea::placeholder { color: var(--text-faint); }
+  textarea { line-height: 1.6; min-height: 64px; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A746E' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 2px center; padding-right: 20px; cursor: pointer; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0 1.2rem; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+  .chip { padding: 4px 12px; border-radius: 100px; font-size: 0.75rem; border: 1px solid var(--border-strong); color: var(--text-muted); cursor: pointer; user-select: none; transition: all 0.12s; background: transparent; }
+  .chip:hover { border-color: var(--text); color: var(--text); }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .scene-list { display: flex; flex-direction: column; }
+  .scene-row { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border); padding: 6px 0; transition: opacity 0.15s; }
+  .scene-row:first-child { border-top: 1px solid var(--border); }
+  .scene-idx { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); min-width: 18px; text-align: center; flex-shrink: 0; }
+  .scene-row input { border: none; padding: 4px 0; font-size: 0.85rem; flex: 1; min-width: 0; }
+  .scene-row input:focus { border-bottom: none; }
+  .remove-btn { background: none; border: none; cursor: pointer; color: var(--text-faint); font-size: 1rem; line-height: 1; padding: 0 2px; transition: color 0.1s; flex-shrink: 0; }
+  .remove-btn:hover { color: var(--accent); }
+  .add-scene { width: 100%; margin-top: 8px; background: none; border: 1px dashed var(--border-strong); border-radius: 6px; padding: 7px; font-family: var(--font-body); font-size: 0.78rem; color: var(--text-muted); cursor: pointer; transition: all 0.12s; }
+  .add-scene:hover { border-color: var(--text); color: var(--text); }
+  .drag-handle { cursor: grab; color: var(--text-faint); font-size: 13px; padding: 0 2px; flex-shrink: 0; line-height: 1; user-select: none; }
+  .drag-handle:active { cursor: grabbing; }
+  .scene-row.dragging { opacity: 0.35; }
+  .scene-row.drag-over { border-top: 2px solid var(--accent); }
+  .product-list { display: flex; flex-direction: column; gap: 6px; }
+  .product-row { display: flex; align-items: center; gap: 8px; }
+  .product-row input { flex: 1; min-width: 0; }
+
+  /* 인쇄용 값 표시 — 화면에선 숨김 */
+  .pv { display: none; }
+
+  /* ── 인쇄 스타일 ── */
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  @media print {
+    body { background: #fff !important; padding: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .shell { max-width: 100% !important; margin: 0 !important; }
+    .no-print { display: none !important; }
+    .card { page-break-inside: avoid; break-inside: avoid; border-radius: 8px; margin-bottom: 8px; padding: 12px 14px 10px; }
+
+    /* form 요소 숨기고 .pv 표시 */
+    input[type="text"], input[type="date"], textarea, select { display: none !important; }
+    .add-scene, .remove-btn, .drag-handle { display: none !important; }
+    .pv {
+      display: block !important;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 0.82rem;
+      color: #1A1714;
+      border-bottom: 1px solid #E2DDD6;
+      padding: 5px 0 6px;
+      word-break: break-word;
+      white-space: pre-wrap;
+      min-height: 26px;
+    }
+    .pv.empty { color: #B0AAA4; }
+
+    /* 씬 행의 pv는 inline-block으로 남은 공간 채우기 */
+    .scene-row .pv { display: inline-block !important; flex: 1; border-bottom: none; padding: 2px 0; }
+
+    /* chip 색상 유지 */
+    .chip.on { background: #D4522A !important; color: #fff !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header>
+    <div class="logo-area">
+      <h1>유튜브 콘텐츠 기획안</h1>
+      <p class="copy">@daesida &nbsp;·&nbsp; 무단 복제 및 배포를 금합니다.</p>
+    </div>
+    <button class="dl-btn no-print" onclick="printPDF()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3m0 12-4-4m4 4 4-4M2 17l.621 2.485A2 2 0 0 0 4.561 21h14.878a2 2 0 0 0 1.94-1.515L22 17"/></svg>
+      PDF 다운로드
+    </button>
+  </header>
+
+  <!-- 기본 정보 -->
+  <div class="card">
+    <div class="sec-label">기본 정보</div>
+    <div class="grid2">
+      <div class="field">
+        <label>클라이언트 / 브랜드명</label>
+        <input type="text" placeholder="예) 에이노어">
+        <div class="pv"></div>
+      </div>
+      <div class="field">
+        <label>제품명 / 제품 정보</label>
+        <div class="product-list" id="product-list">
+          <div class="product-row">
+            <input type="text" placeholder="예) 편백수 두피 에센스 50ml">
+            <div class="pv" style="flex:1;"></div>
+            <button class="remove-btn" onclick="removeProduct(this)">×</button>
+          </div>
+        </div>
+        <button class="add-scene" id="add-product-btn" onclick="addProduct()" style="margin-top:6px;">+ 제품 추가</button>
+      </div>
+    </div>
+    <div class="field">
+      <label>영상 제목 (가제)</label>
+      <input type="text" placeholder="시청자가 클릭하고 싶어지는 제목">
+      <div class="pv"></div>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label>콘텐츠 유형</label>
+        <select><option value="">선택</option><option>브이로그</option><option>기획 콘텐츠</option><option>숏츠</option></select>
+        <div class="pv"></div>
+      </div>
+      <div class="field">
+        <label>카테고리</label>
+        <select><option value="">선택</option><option>브랜드/제품 소개</option><option>튜토리얼/How-to</option><option>리뷰</option><option>정보/교육</option><option>인터뷰</option><option>에세이</option><option>기타</option></select>
+        <div class="pv"></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="field">
+        <label>목표 업로드일</label>
+        <input type="date">
+        <div class="pv"></div>
+      </div>
+      <div class="field">
+        <label>목표 영상 길이</label>
+        <input type="text" placeholder="예) 8~12분">
+        <div class="pv"></div>
+      </div>
+      <div class="field">
+        <label>담당자</label>
+        <input type="text" placeholder="기획 / 촬영">
+        <div class="pv"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 전략 -->
+  <div class="card">
+    <div class="sec-label">전략</div>
+    <div class="field">
+      <label>핵심 타겟</label>
+      <input type="text" placeholder="예) 탈모 고민 중인 20-30대 직장인 여성">
+      <div class="pv"></div>
+    </div>
+    <div class="field">
+      <label>목적</label>
+      <input type="text" placeholder="예) 브랜드 인지도 확보, 신뢰 형성">
+      <div class="pv"></div>
+    </div>
+    <div class="field">
+      <label>핵심 메시지 (한 문장)</label>
+      <input type="text" placeholder="시청자가 영상을 보고 나서 기억해야 할 것">
+      <div class="pv"></div>
+    </div>
+    <div class="field">
+      <label>시청자 행동 목표 (CTA)</label>
+      <div class="chips">
+        <span class="chip" onclick="toggle(this)">구독</span>
+        <span class="chip" onclick="toggle(this)">좋아요</span>
+        <span class="chip" onclick="toggle(this)">댓글 참여</span>
+        <span class="chip" onclick="toggle(this)">링크 클릭</span>
+        <span class="chip" onclick="toggle(this)">공유</span>
+        <span class="chip" onclick="toggle(this)">제품 구매</span>
+        <span class="chip" onclick="toggle(this)">저장</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 썸네일 & 제목 -->
+  <div class="card">
+    <div class="sec-label">썸네일 & 제목</div>
+    <div class="field"><label>썸네일 콘셉트</label><input type="text" placeholder="핵심 이미지, 텍스트, 색감"><div class="pv"></div></div>
+    <div class="field"><label>제목 후보 A</label><input type="text"><div class="pv"></div></div>
+    <div class="field"><label>제목 후보 B</label><input type="text"><div class="pv"></div></div>
+    <div class="field"><label>검색 키워드 (SEO)</label><input type="text" placeholder="예) 탈모샴푸, 편백수효능, 두피케어"><div class="pv"></div></div>
+  </div>
+
+  <!-- 구성 -->
+  <div class="card">
+    <div class="sec-label">구성 (씬 리스트)</div>
+    <div class="scene-list" id="scene-list">
+      <div class="scene-row"><span class="drag-handle">⠿</span><span class="scene-idx">1</span><input type="text" placeholder="오프닝 — 훅 (30초)"><div class="pv"></div><button class="remove-btn" onclick="removeScene(this)">×</button></div>
+      <div class="scene-row"><span class="drag-handle">⠿</span><span class="scene-idx">2</span><input type="text" placeholder="문제 제기 / 공감"><div class="pv"></div><button class="remove-btn" onclick="removeScene(this)">×</button></div>
+      <div class="scene-row"><span class="drag-handle">⠿</span><span class="scene-idx">3</span><input type="text" placeholder="본론 1"><div class="pv"></div><button class="remove-btn" onclick="removeScene(this)">×</button></div>
+      <div class="scene-row"><span class="drag-handle">⠿</span><span class="scene-idx">4</span><input type="text" placeholder="본론 2"><div class="pv"></div><button class="remove-btn" onclick="removeScene(this)">×</button></div>
+      <div class="scene-row"><span class="drag-handle">⠿</span><span class="scene-idx">5</span><input type="text" placeholder="클로징 & CTA"><div class="pv"></div><button class="remove-btn" onclick="removeScene(this)">×</button></div>
+    </div>
+    <button class="add-scene" id="add-scene-btn" onclick="addScene()">+ 씬 추가</button>
+  </div>
+
+  <!-- 촬영 준비 -->
+  <div class="card">
+    <div class="sec-label">촬영 준비</div>
+    <div class="grid2">
+      <div class="field"><label>촬영 장소</label><input type="text" placeholder="예) 스튜디오, 자택"><div class="pv"></div></div>
+      <div class="field"><label>촬영 일정</label><input type="date"><div class="pv"></div></div>
+    </div>
+    <div class="field"><label>필요 장비 / 소품</label><textarea placeholder="카메라, 조명, 제품 샘플, 배경지 등"></textarea><div class="pv"></div></div>
+    <div class="field"><label>출연자 / 협력 크리에이터</label><input type="text" placeholder="없으면 '없음'"><div class="pv"></div></div>
+  </div>
+
+  <!-- 편집 & 배포 -->
+  <div class="card">
+    <div class="sec-label">편집 & 배포</div>
+    <div class="grid2">
+      <div class="field"><label>편집 스타일</label><input type="text" placeholder="예) 빠른 컷, 내레이션 중심, 자막 위주"><div class="pv"></div></div>
+      <div class="field"><label>편집 완료 목표일</label><input type="date"><div class="pv"></div></div>
+    </div>
+    <div class="field">
+      <label>교차 배포 채널</label>
+      <div class="chips">
+        <span class="chip" onclick="toggle(this)">인스타그램 릴스</span>
+        <span class="chip" onclick="toggle(this)">틱톡</span>
+        <span class="chip" onclick="toggle(this)">유튜브 쇼츠</span>
+        <span class="chip" onclick="toggle(this)">네이버 블로그</span>
+        <span class="chip" onclick="toggle(this)">카카오채널</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 메모 -->
+  <div class="card">
+    <div class="sec-label">기타 메모</div>
+    <div class="field"><textarea rows="4" placeholder="레퍼런스 링크, 특이 사항, 협업 조건 등 자유롭게"></textarea><div class="pv"></div></div>
+  </div>
+
+</div>
+
+<script>
+function toggle(el) { el.classList.toggle('on'); }
+
+/* ── 씬 ── */
+function addScene() {
+  const list = document.getElementById('scene-list');
+  const num = list.children.length + 1;
+  const row = document.createElement('div');
+  row.className = 'scene-row';
+  row.innerHTML = `<span class="drag-handle">⠿</span><span class="scene-idx">${num}</span><input type="text" placeholder="씬 ${num}"><div class="pv"></div><button class="remove-btn" onclick="removeScene(this)">×</button>`;
+  syncRowInput(row);
+  initDrag(row);
+  list.appendChild(row);
+}
+function removeScene(btn) {
+  const list = document.getElementById('scene-list');
+  if (list.children.length <= 1) return;
+  btn.closest('.scene-row').remove();
+  Array.from(list.children).forEach((row, i) => { row.querySelector('.scene-idx').textContent = i + 1; });
+}
+
+/* ── 드래그 ── */
+let dragSrc = null;
+function initDrag(row) {
+  row.setAttribute('draggable', true);
+  row.addEventListener('dragstart', function(e) { dragSrc = this; this.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
+  row.addEventListener('dragend', function() { this.classList.remove('dragging'); document.querySelectorAll('.scene-row').forEach(r => r.classList.remove('drag-over')); reindex(); });
+  row.addEventListener('dragover', function(e) { e.preventDefault(); document.querySelectorAll('.scene-row').forEach(r => r.classList.remove('drag-over')); if (this !== dragSrc) this.classList.add('drag-over'); });
+  row.addEventListener('drop', function(e) { e.preventDefault(); if (this !== dragSrc) { const list = document.getElementById('scene-list'); const rows = [...list.children]; if (rows.indexOf(dragSrc) < rows.indexOf(this)) list.insertBefore(dragSrc, this.nextSibling); else list.insertBefore(dragSrc, this); } });
+}
+function reindex() { document.querySelectorAll('#scene-list .scene-idx').forEach((el, i) => el.textContent = i + 1); }
+document.querySelectorAll('#scene-list .scene-row').forEach(initDrag);
+
+/* ── 제품 ── */
+function addProduct() {
+  const list = document.getElementById('product-list');
+  const row = document.createElement('div');
+  row.className = 'product-row';
+  row.innerHTML = '<input type="text" placeholder="제품명 / 제품 정보"><div class="pv" style="flex:1;"></div><button class="remove-btn" onclick="removeProduct(this)">×</button>';
+  const inp = row.querySelector('input');
+  const pv  = row.querySelector('.pv');
+  inp.addEventListener('input', () => { pv.textContent = inp.value; });
+  list.appendChild(row);
+}
+function removeProduct(btn) {
+  const list = document.getElementById('product-list');
+  if (list.children.length <= 1) return;
+  btn.closest('.product-row').remove();
+}
+
+/* ── .pv 동기화 ── */
+function syncRowInput(row) {
+  const inp = row.querySelector('input');
+  const pv  = row.querySelector('.pv');
+  if (inp && pv) inp.addEventListener('input', () => { pv.textContent = inp.value; });
+}
+
+// 모든 input[type=text], input[type=date], textarea, select 에 pv 동기화
+document.querySelectorAll('.field input[type="text"], .field input[type="date"]').forEach(inp => {
+  const pv = inp.nextElementSibling;
+  if (pv && pv.classList.contains('pv')) inp.addEventListener('input', () => { pv.textContent = inp.value; pv.classList.toggle('empty', !inp.value); });
+});
+document.querySelectorAll('.field textarea').forEach(ta => {
+  const pv = ta.nextElementSibling;
+  if (pv && pv.classList.contains('pv')) ta.addEventListener('input', () => { pv.textContent = ta.value; pv.classList.toggle('empty', !ta.value); });
+});
+document.querySelectorAll('.field select').forEach(sel => {
+  const pv = sel.nextElementSibling;
+  if (pv && pv.classList.contains('pv')) sel.addEventListener('change', () => {
+    const val = sel.options[sel.selectedIndex]?.text || '';
+    pv.textContent = (val === '선택') ? '' : val;
+    pv.classList.toggle('empty', !pv.textContent);
+  });
+});
+document.querySelectorAll('.scene-row, .product-row').forEach(syncRowInput);
+
+/* ── PDF 출력 ── */
+function printPDF() {
+  window.print();
+}
+</script>
+</body>
+</html>
